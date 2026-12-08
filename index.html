@@ -52,16 +52,24 @@ section{padding:14px}
 
 <section>
 <h2>予定登録</h2>
+<label for="registerDestination">登録先</label>
+<select id="registerDestination" style="font:inherit">
+  <option>役員</option>
+  <option>三和会</option>
+  <option>消火隊</option>
+</select>
 <span class="date-label">予定の日付</span>
 <button type="button" class="primary" id="registerOpen" aria-expanded="false" aria-controls="registerCalendar">📅 日付を選択する</button>
 <div class="calendar" id="registerCalendar" hidden></div>
 <p class="selected-date" id="registerSelectedDate">選択した日付：未選択</p>
 <pre id="register">【予定登録】
+登録先：役員
 日付：YYYY/MM/DD
 予定：
 開始：
 終了：
 場所：
+公開備考：
 備考：</pre>
 <button type="button" class="primary" id="registerCopy">予定登録をコピー</button>
 <p class="status" id="registerStatus" role="status" aria-live="polite"></p>
@@ -86,7 +94,7 @@ section{padding:14px}
 <p>・変更する項目だけ記入してください。</p>
 <p>・変更しない項目は空欄のままとしてください。</p>
 <p>・終了時刻を未定にする場合は「未定」と記入してください。</p>
-<p>・場所や備考を消去する場合は「削除」と記入してください。</p>
+<p>・場所・公開備考・備考を消去する場合は「削除」と記入してください。</p>
 </div>
 
 <pre id="change">【予定変更】
@@ -98,6 +106,7 @@ section{padding:14px}
 開始：
 終了：
 場所：
+公開備考：
 備考：</pre>
 
 <button type="button" class="primary" id="changeCopy">予定変更をコピー</button>
@@ -135,6 +144,8 @@ const states={
 
 const pad=n=>String(n).padStart(2,'0');
 
+document.getElementById("registerDestination").addEventListener("change", () => update("register"));
+
 function formatted(date){
  return date
   ?`${date.year}/${pad(date.month+1)}/${pad(date.day)}（${weekdays[new Date(date.year,date.month,date.day).getDay()]}）`
@@ -151,7 +162,7 @@ function update(id){
 
  if(id==='register'){
   document.getElementById('register').textContent=
-   `【予定登録】\n日付：${dateText}\n予定：\n開始：\n終了：\n場所：\n備考：`;
+   `【予定登録】\n登録先：${document.getElementById("registerDestination").value}\n日付：${dateText}\n予定：\n開始：\n終了：\n場所：\n公開備考：\n備考：`;
   document.getElementById('registerStatus').textContent='';
  }else if(id==='cancel'){
   document.getElementById('cancel').textContent=
@@ -167,7 +178,7 @@ function updateChange(){
  const after=formatted(states.changeAfter.selected)||'';
 
  document.getElementById('change').textContent=
-  `【予定変更】\n日付：${before}\n予定：\n\n変更後日付：${after}\n変更後予定：\n開始：\n終了：\n場所：\n備考：`;
+  `【予定変更】\n日付：${before}\n予定：\n\n変更後日付：${after}\n変更後予定：\n開始：\n終了：\n場所：\n公開備考：\n備考：`;
 
  document.getElementById('changeStatus').textContent='';
 }
