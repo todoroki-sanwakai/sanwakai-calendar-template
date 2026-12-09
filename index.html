@@ -78,6 +78,12 @@ section{padding:14px}
 
 <section>
 <h2>予定変更</h2>
+<label for="changeDestination">登録先</label>
+<select id="changeDestination" style="font:inherit">
+  <option>役員</option>
+  <option>三和会</option>
+  <option>消火隊</option>
+</select>
 
 <span class="date-label">変更前の日付</span>
 <button type="button" class="primary" id="changeBeforeOpen" aria-expanded="false" aria-controls="changeBeforeCalendar">📅 変更前の日付を選択する</button>
@@ -91,7 +97,7 @@ section{padding:14px}
 
 <div class="change-guide">
 <strong>記入方法</strong>
-<p>・変更前の日付と予定名を指定してください。</p>
+<p>・元の登録先・変更前の日付・予定名を指定してください。</p>
 <p>・変更する項目だけ記入してください。</p>
 <p>・変更しない項目は空欄のままとしてください。</p>
 <p>・変更時、開始の空欄は変更なし。「未定」と記入すると時間未定に戻ります。時間未定から確定する場合は、開始時刻を記入してください。</p>
@@ -100,6 +106,7 @@ section{padding:14px}
 </div>
 
 <pre id="change">【予定変更】
+登録先：役員
 日付：YYYY/MM/DD
 予定：
 
@@ -117,11 +124,18 @@ section{padding:14px}
 
 <section>
 <h2>予定中止</h2>
+<label for="cancelDestination">登録先</label>
+<select id="cancelDestination" style="font:inherit">
+  <option>役員</option>
+  <option>三和会</option>
+  <option>消火隊</option>
+</select>
 <span class="date-label">予定の日付</span>
 <button type="button" class="primary" id="cancelOpen" aria-expanded="false" aria-controls="cancelCalendar">📅 日付を選択する</button>
 <div class="calendar" id="cancelCalendar" hidden></div>
 <p class="selected-date" id="cancelSelectedDate">選択した日付：未選択</p>
 <pre id="cancel">【予定中止】
+登録先：役員
 日付：YYYY/MM/DD
 予定：
 理由：</pre>
@@ -147,6 +161,8 @@ const states={
 const pad=n=>String(n).padStart(2,'0');
 
 document.getElementById("registerDestination").addEventListener("change", () => update("register"));
+document.getElementById("changeDestination").addEventListener("change", () => updateChange());
+document.getElementById("cancelDestination").addEventListener("change", () => update("cancel"));
 
 function formatted(date){
  return date
@@ -168,7 +184,7 @@ function update(id){
   document.getElementById('registerStatus').textContent='';
  }else if(id==='cancel'){
   document.getElementById('cancel').textContent=
-   `【予定中止】\n日付：${dateText}\n予定：\n理由：`;
+   `【予定中止】\n登録先：${document.getElementById("cancelDestination").value}\n日付：${dateText}\n予定：\n理由：`;
   document.getElementById('cancelStatus').textContent='';
  }else{
   updateChange();
@@ -180,7 +196,7 @@ function updateChange(){
  const after=formatted(states.changeAfter.selected)||'';
 
  document.getElementById('change').textContent=
-  `【予定変更】\n日付：${before}\n予定：\n\n変更後日付：${after}\n変更後予定：\n開始：\n終了：\n場所：\n公開備考：\n備考：`;
+  `【予定変更】\n登録先：${document.getElementById("changeDestination").value}\n日付：${before}\n予定：\n\n変更後日付：${after}\n変更後予定：\n開始：\n終了：\n場所：\n公開備考：\n備考：`;
 
  document.getElementById('changeStatus').textContent='';
 }
